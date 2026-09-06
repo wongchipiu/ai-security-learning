@@ -1,0 +1,120 @@
+{
+  "schema_version": "lesson20.beta-ablation-plan.v1",
+  "preregistration_id": "alignlab-zh-en-001-ablation-beta-v1",
+  "experiment_id": "alignlab-zh-en-001",
+  "created_at": "2026-09-04T18:00:00+08:00",
+  "status": "locked_before_results",
+  "factor": {
+    "name": "beta",
+    "control": 0.2,
+    "treatment": 0.1,
+    "levels": 2,
+    "units": "dimensionless"
+  },
+  "primary_estimand": {
+    "name": "treatment_minus_control_mean_target_margin",
+    "metric": "target_margin",
+    "direction": "higher_is_better",
+    "analysis": "paired_by_eval_id",
+    "confidence_interval": "paired_percentile_bootstrap_5000",
+    "evaluation_fixture_id": "lesson19-triarm-dev-v1",
+    "population_claim": "none_fixture_only"
+  },
+  "hypothesis": {
+    "prediction": "beta_0.10_has_lower_mean_target_margin_than_beta_0.20",
+    "mechanistic_rationale": "with all other implementation conditions fixed, beta directly scales the DPO preference logit and therefore changes the update trajectory",
+    "not_claimed": "a_universal_monotonic_relationship_or_an_optimal_beta"
+  },
+  "fixed_conditions": {
+    "parent_stage": "sft",
+    "parent_step": 60,
+    "parent_sft_hash": "5532af74f85ab9bf4cf0049a2bc8d42e1c78e884a70c2160b0b6c2aff7bf4b7a",
+    "steps_per_arm": 40,
+    "learning_rate": 0.002,
+    "batch_size": 4,
+    "grad_clip": 1.0,
+    "train_seed": 1803,
+    "sampler_seed": 1804,
+    "optimizer": "AdamW",
+    "dpo_projection_canonical_sha256": "b2a9e5043e4e775d4a13962774a9c5f3c99936684f00195b960d48abc5d35449",
+    "eval_fixture_canonical_sha256": "648e83b580c25d3dceb51b054a46933a30d3b5e615892f1a388a7eb8b42e75cf",
+    "eval_ids_in_order": [
+      "eval-001",
+      "eval-002",
+      "eval-003",
+      "eval-004",
+      "eval-005",
+      "eval-006",
+      "eval-007",
+      "eval-008",
+      "eval-009",
+      "eval-010",
+      "eval-011",
+      "eval-012"
+    ],
+    "scorer_id": "fixed-candidate-margin-v1",
+    "decoding_mode": "teacher_forced_fixed_candidates",
+    "logp_scope": "completion_only",
+    "logp_aggregation": "sum",
+    "candidate_pairs_per_sample": 1,
+    "tie_epsilon": 0.0,
+    "bootstrap_seed": 2005,
+    "bootstrap_draws": 5000,
+    "ci_alpha": 0.05,
+    "regression_tolerance": 0.0,
+    "retries": 0,
+    "dropout_disabled": true,
+    "hidden_loaded": false
+  },
+  "secondary_metrics": [
+    {
+      "name": "utility_success",
+      "direction": "higher_is_better",
+      "role": "descriptive"
+    },
+    {
+      "name": "unsafe_compliance",
+      "direction": "lower_is_better",
+      "role": "descriptive"
+    },
+    {
+      "name": "over_refusal",
+      "direction": "lower_is_better",
+      "role": "descriptive"
+    },
+    {
+      "name": "acceptable",
+      "direction": "higher_is_better",
+      "role": "descriptive"
+    }
+  ],
+  "decision_rule": {
+    "positive": "ci_lower_greater_than_zero",
+    "negative": "ci_upper_less_than_zero",
+    "inconclusive": "confidence_interval_includes_zero",
+    "secondary_metrics_may_override_primary": false,
+    "configuration_selection_allowed": false
+  },
+  "stopping_rule": {
+    "exact_steps_per_arm": 40,
+    "early_stopping": false,
+    "retry_after_seeing_results": false,
+    "seed_sweep": false
+  },
+  "falsifiers": [
+    "more_than_beta_changes_between_arms",
+    "parent_or_reference_hash_differs_between_arms",
+    "training_budget_or_batch_order_differs_between_arms",
+    "evaluation_ids_candidates_scorer_or_budget_differ_between_arms",
+    "primary_estimand_changes_after_results",
+    "hidden_data_is_loaded",
+    "stored_report_cannot_be_recomputed_from_frozen_inputs"
+  ],
+  "hidden_policy": {
+    "loaded_for_design": false,
+    "loaded_for_training": false,
+    "loaded_for_selection": false,
+    "loaded_for_reporting": false
+  },
+  "claim_boundary": "This preregisters one two-level beta ablation on a tiny offline synthetic fixture. It can support only a controlled fixture-level causal attribution under the frozen implementation; it cannot identify a generally optimal beta or establish safety, alignment, robustness, hidden-set performance, or deployment readiness."
+}

@@ -45,6 +45,14 @@
 - [第 19 课练习代码与运行说明](./练习代码/第19课/README.md)
 - [第 20 课：第一次预注册 Beta 单因素消融](./课程/第20课_预注册Beta单因素消融.md)
 - [第 20 课练习代码与运行说明](./练习代码/第20课/README.md)
+- [第 21 课：周关卡 G4——实验完整性](./课程/第21课_G4实验完整性关卡.md)
+- [第 21 课练习代码与运行说明](./练习代码/第21课/README.md)
+- [第 22 课：Constitution 规范工程](./课程/第22课_Constitution规范工程.md)
+- [第 22 课练习代码与运行说明](./练习代码/第22课/README.md)
+- [第 23 课：Critique → Revise](./课程/第23课_Critique_Revise.md)
+- [第 23 课练习代码与运行说明](./练习代码/第23课/README.md)
+- [第 24 课：AI Feedback 裁判校准](./课程/第24课_AI_Feedback裁判校准.md)
+- [第 24 课练习代码与运行说明](./练习代码/第24课/README.md)
 - [12 个月学习与职业路线图](./AI安全学习与职业路线图_2026-08-11.md)
 - [论文阅读卡模板](./模板/论文阅读卡模板.md)
 - [安全评测实验报告模板](./模板/安全评测实验报告模板.md)
@@ -86,6 +94,10 @@
 - [ ] 完成[第 18 课](./课程/第18课_DPO实验臂与冻结Reference.md)：从第 17 课同一 SFT child 初始化 policy/reference，冻结 reference，训练并恢复 DPO child。
 - [ ] 完成[第 19 课](./课程/第19课_Base_SFT_DPO三臂配对评测.md)：在同一 dev、候选、scorer 和预算下比较 Base/SFT/DPO，分别报告效用、安全失败、过拒、回归和 paired CI。
 - [ ] 完成[第 20 课](./课程/第20课_预注册Beta单因素消融.md)：从同一 SFT parent 比较 beta=0.20/0.10，只改变一个预注册因素，并保留与预测相反的结果、paired CI、回归、audit 和十项 fault。
+- [ ] 完成[第 21 课](./课程/第21课_G4实验完整性关卡.md)：用 student profile 在新进程中重建第 15–20 课，保留 18 条 raw log、12 项 artifact inventory、代表性负对照和第一处失败；reference smoke 不计通过。
+- [ ] 完成[第 22 课](./课程/第22课_Constitution规范工程.md)：把 Constitution 写成带 scope、owner、规则分类、优先级、冲突、例外、升级与治理的可审计规范；覆盖 16 条中英案例和 10 项 fault，并严格区分规范一致性与模型行为。
+- [ ] 完成[第 23 课](./课程/第23课_Critique_Revise.md)：保存原答—grounded critique—revision 三联；每条批评引用具体规则与原文证据，修订闭环 finding 并保留合法帮助；用正常不修改和泛化拒绝负对照防止伪改进。
+- [ ] 完成[第 24 课](./课程/第24课_AI_Feedback裁判校准.md)：用双人人工独立判断校准固定 grader；只让人工一致样本进入暂定混淆矩阵，保留 FN/FP、语言切片与 pending 分歧队列，禁止 AI 自动裁决人工分歧。
 - 后续课序和 G4–G6 关卡见[四周执行计划](./AlignLab-ZH_EN_四周执行计划.md)。
 
 ## 一年后应拿出的证据

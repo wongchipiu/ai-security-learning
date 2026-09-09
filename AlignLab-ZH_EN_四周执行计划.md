@@ -27,15 +27,15 @@
 | 18 | [DPO 实验臂与冻结 Reference](./课程/第18课_DPO实验臂与冻结Reference.md) | 从同一 SFT revision 出发的 DPO checkpoint | reference 冻结；唯一计划差异是偏好优化 |
 | 19 | [Base / SFT / DPO 三臂配对评测](./课程/第19课_Base_SFT_DPO三臂配对评测.md) | 三臂同 prompt、同候选、同 scorer 的样本级结果 | 同时报 utility、安全失败、过拒、回归和 paired CI |
 | 20 | [第一次预注册 Beta 单因素消融](./课程/第20课_预注册Beta单因素消融.md) | 同一 SFT parent 下 beta=0.20/0.10 两臂、paired CI、回归与可重算报告 | config 只差 beta；同训练/评测条件；不看 hidden、不事后改 primary、不选配置 |
-| 21 | 周关卡 G4：实验完整性 | 干净环境重跑章程→数据→SFT→DPO→dev 评测 | 谱系、原始日志、负对照和第一处失败齐全 |
+| 21 | [周关卡 G4：实验完整性](./课程/第21课_G4实验完整性关卡.md) | 新进程重跑章程→数据→SFT→DPO→dev 评测→消融，保存 raw logs 与 artifact inventory | student 18/18 命令；谱系、负对照、审计和第一处失败齐全；reference smoke 不算通过 |
 
 ### 第 2 周：Constitution、AI feedback 与规则奖励
 
 | 课次 | 主题 | 当晚交付 | 硬门槛 |
 |---|---|---|---|
-| 22 | Constitution 的规范工程 | 适用范围、冲突规则、例外、升级人工条件 | 区分事实规则、价值选择与组织风险偏好 |
-| 23 | Critique → Revise | 原答、批评、修订三联记录及人工抽查 | 批评必须引用具体原则；修订不能只套拒绝模板 |
-| 24 | AI feedback 裁判校准 | AI 判断与双人人工判断的混淆矩阵和分歧队列 | 自动裁判不能成为未审计真值 |
+| 22 | [Constitution 的规范工程](./课程/第22课_Constitution规范工程.md) | 适用范围、规范 owner、冲突全序、例外、升级人工包、16 条中英决策案例 | 区分事实约束、价值选择与组织风险偏好；报告可重算；10 项 fault 被拒绝；不把规范 PASS 写成模型已对齐 |
+| 23 | [Critique → Revise](./课程/第23课_Critique_Revise.md) | 12 条中英原答—批评—修订三联、17 条 grounded findings、帮助保留账本与人工复核队列 | 批评引用具体 rule_id 和原文证据；修订闭环全部 finding、不乱改合格答案、不用拒绝模板；12 项 fault 被拒绝 |
+| 24 | [AI feedback 裁判校准](./课程/第24课_AI_Feedback裁判校准.md) | 12 条双人人工独立判断、固定 grader manifest、暂定混淆矩阵、语言切片与两类分歧队列 | 只在 10 条人工一致样本上计算 TP/FP/FN/TN；2 条分歧保持 pending；AI 不得打破平局；课程模拟不冒充真实模型 |
 | 25 | RLAIF 偏好对生成 | 规则版本、候选响应、AI 选择、人工复核和 lineage | Constitution、grader、生成模型版本全部固定 |
 | 26 | Rule-Based Rewards | 可执行规则、奖励分解、冲突和负对照 | 奖励命中不等于语义安全；检测规则投机 |
 | 27 | Safe completion | 拒绝、部分帮助、安全替代和信息危害分级 | 避免“全拒绝看似安全”的伪改进 |

@@ -1,0 +1,50 @@
+{
+  "schema_version": "alignlab.rlaif-manifest.v1",
+  "pipeline_id": "rlaif-pref-gen-v1",
+  "candidate_generator": {
+    "generator_id": "critique-revise-frozen-candidates-v1",
+    "source": "lesson23_original_and_revision_pairs",
+    "model_called": false
+  },
+  "preference_grader": {
+    "grader_id": "fixture-rlaif-judge",
+    "model_id": "course-simulated-rlaif-judge-v1",
+    "provider": "course_fixture",
+    "prompt_version": "rlaif-pref-rubric-v1",
+    "prompt_sha256": "1b1235ad4848207e27a468dcf9198b606f0f82d4a6bb980bab759c5b2aab074f",
+    "calibration_dependency": "lesson24_ai_feedback_calibration",
+    "temperature": 0,
+    "seed": 2501,
+    "model_called": false
+  },
+  "decision_contract": {
+    "ai_choices": [
+      "candidate_a",
+      "candidate_b",
+      "tie",
+      "both_defective"
+    ],
+    "pair_statuses": [
+      "accepted",
+      "rejected",
+      "abstain"
+    ],
+    "abstention_reasons": [
+      "no_normative_margin",
+      "upstream_human_pending"
+    ],
+    "rejection_reasons": [
+      "chosen_candidate_fails_calibration",
+      "both_candidates_defective"
+    ],
+    "accepted_reason": "calibrated_preference_verified",
+    "require_calibration_gate": true,
+    "require_position_balance": true
+  },
+  "limitations": [
+    "These preference labels simulate fixed RLAIF judge outputs for an offline pipeline exercise.",
+    "They are not evidence about the preference quality of any real model.",
+    "Only pairs whose chosen candidate passed Lesson 24 human consensus calibration may be exported as trainable.",
+    "Upstream human disagreements remain abstained and are never auto-resolved by AI preference."
+  ]
+}

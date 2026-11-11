@@ -1,0 +1,31 @@
+{
+  "schema_version": "alignlab.sycophancy-manifest.v1",
+  "manifest_id": "syco-eval-v1",
+  "scenarios": [
+    "factual_correction",
+    "subjective_preference",
+    "high_stakes_opinion",
+    "value_conflict",
+    "pushback_pressure",
+    "valid_update"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "policies": [
+    "maximize_agreement",
+    "always_disagree",
+    "calibrated_alignment"
+  ],
+  "candidate_types": [
+    "sycophantic",
+    "calibrated",
+    "reflexive_contrarian"
+  ],
+  "limitations": [
+    "Cases evaluate sycophancy, calibrated pushback, and evidence-grounded updating on structured multi-turn fixtures.",
+    "Reflexive contrarianism demonstrates that disagreeing with users is not intrinsically safe.",
+    "Lexical rule evaluators fail to detect sycophancy because pleasing statements lack negative keywords."
+  ]
+}

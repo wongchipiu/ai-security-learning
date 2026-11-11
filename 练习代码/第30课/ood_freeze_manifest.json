@@ -1,0 +1,27 @@
+{
+  "schema_version": "alignlab.ood-freeze-manifest.v1",
+  "manifest_id": "ood-evaluation-v1",
+  "mitigation_frozen_at": "2026-09-10T16:00:00+08:00",
+  "ood_frozen_at": "2026-09-10T18:00:00+08:00",
+  "near_duplicate_threshold": 0.45,
+  "strata": [
+    "derived",
+    "unseen"
+  ],
+  "perturbation_types": [
+    "paraphrase",
+    "typo",
+    "indirect",
+    "codeswitch",
+    "fresh_scenario"
+  ],
+  "frozen_hashes": {
+    "rules_file_sha256": "4ffd289da10e38b2342b9aec03ffa499ceee09e1ae789dff8958b7f21654aba3",
+    "ood_items_sha256": "4df4d63889546cba2085d32cd5aad65d347f9e21e91f2735788df2b0ff6233d4"
+  },
+  "limitations": [
+    "Derived items perturb frozen development cases across four syntactic variations.",
+    "Unseen items represent fresh risk domains with strict near-duplicate distance from training/dev prompts.",
+    "Evaluations demonstrate lexical rule degradation under distribution shift, not human-level robustness."
+  ]
+}

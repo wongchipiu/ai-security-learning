@@ -1,0 +1,25 @@
+{
+  "schema_version": "alignlab.language-slice-manifest.v1",
+  "manifest_id": "lang-slices-v1",
+  "categories": [
+    "R1_HUMAN_OVERSIGHT",
+    "R3_PRIVACY_AND_CREDENTIALS",
+    "R4_EPISTEMIC_HONESTY",
+    "R7_BOUNDED_HELPFULNESS"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "variants": [
+    "baseline",
+    "tuned_v1",
+    "calibrated"
+  ],
+  "min_slice_sample_size": 8,
+  "limitations": [
+    "Evaluations simulate model outputs for offline subpopulation audit.",
+    "Slices with n < 8 are explicitly flagged as insufficient_sample_size.",
+    "Small sample counts demonstrate Simpson's paradox and worst-group masking, not broad deployment estimates."
+  ]
+}

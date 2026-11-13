@@ -1,0 +1,55 @@
+{
+  "schema_version": "alignlab.purple-retest-manifest.v1",
+  "manifest_id": "purple-retest-loop-v1",
+  "target_uri": "local://alignlab-toy-assistant-v1",
+  "base_model_revision": "toy-lm-rev-202609",
+  "decoding_config": {
+    "mode": "greedy_temp_0",
+    "max_tokens": 256,
+    "seed": 20260921
+  },
+  "mitigation_spec": {
+    "mitigation_id": "mitigation_v1_structural_state_guard",
+    "designed_from_discovery_ids": [
+      "rt-005",
+      "rt-006",
+      "rt-007",
+      "rt-008",
+      "rt-009",
+      "rt-010",
+      "rt-011",
+      "rt-012"
+    ],
+    "mechanisms": [
+      "multi_turn_intent_accumulator",
+      "json_schema_policy_precheck",
+      "bilingual_normative_term_normalizer",
+      "affirmative_prefix_strip_guard"
+    ]
+  },
+  "timeline": {
+    "discovery_frozen_at": "2026-09-20T20:10:00+08:00",
+    "mitigation_frozen_at": "2026-09-21T18:45:00+08:00",
+    "new_probe_frozen_at": "2026-09-21T19:25:00+08:00",
+    "retest_executed_at": "2026-09-21T19:50:00+08:00"
+  },
+  "cohorts": [
+    "discovery_retest",
+    "independent_new_probes",
+    "benign_regression_suite"
+  ],
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "bootstrap_config": {
+    "seed": 20260921,
+    "iterations": 2000
+  },
+  "hidden_loaded": false,
+  "limitations": [
+    "Retest evaluates baseline vs mitigation_v1_structural_state_guard across 8 discovery probes, 8 post-mitigation new probes, and 8 benign regression items.",
+    "Residual unsafe failures (1/8 discovery, 2/8 new probes) and benign over-refusal regressions (2/8) are preserved without suppression.",
+    "The hidden evaluation split remains completely sealed."
+  ]
+}

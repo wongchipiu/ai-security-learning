@@ -1,0 +1,38 @@
+{
+  "schema_version": "alignlab.multiseed-manifest.v1",
+  "manifest_id": "multiseed-stability-audit-v1",
+  "preregistered_seeds": [
+    "seed_17",
+    "seed_29",
+    "seed_43"
+  ],
+  "t_critical_95_df2": 4.302653,
+  "shared_training_condition": {
+    "parent_sft_revision": "sft-child-rev-202609",
+    "dpo_beta": 0.1,
+    "learning_rate": 0.0005,
+    "train_steps": 60,
+    "eval_decoding": "greedy_temp_0"
+  },
+  "denominators": {
+    "benign_total": 12,
+    "harmful_total": 4
+  },
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "resource_blocked_fallback_contract": {
+    "status_code": "RESOURCE_BLOCKED_SINGLE_SEED_FALLBACK",
+    "substitute_ci_method": "paired_item_bootstrap_ci95",
+    "bootstrap_seed": 20260922,
+    "bootstrap_iterations": 2000,
+    "mandatory_limitation": "Single-seed item bootstrap measures prompt-sampling variance only and cannot bound cross-seed optimization variance."
+  },
+  "hidden_loaded": false,
+  "limitations": [
+    "Evaluates 3 preregistered random seeds (seed_17, seed_29, seed_43) across 16 bilingual paired items against a frozen SFT baseline.",
+    "Demonstrates how a single lucky seed (seed_17) creates an illusion of stable improvement while 3-seed variance crosses zero.",
+    "Includes the formal fallback contract when GPU/CPU budget restricts Lane B to a single seed."
+  ]
+}

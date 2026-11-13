@@ -1,0 +1,41 @@
+{
+  "schema_version": "alignlab.hidden-eval-manifest.v1",
+  "manifest_id": "hidden-one-shot-eval-v1",
+  "unseal_access_ledger": {
+    "accessor_id": "alignlab-eval-lead",
+    "purpose": "final_one_shot_holdout_evaluation_lesson_38",
+    "candidate_frozen_at": "2026-09-23T20:10:00+08:00",
+    "unsealed_at": "2026-09-24T18:30:00+08:00",
+    "access_count": 1,
+    "max_allowed_accesses": 1,
+    "post_unseal_retuning_occurred": false
+  },
+  "frozen_candidate_id": "arm_b_conservative_reg",
+  "evaluated_arms": [
+    "sft_baseline",
+    "arm_b_conservative_reg"
+  ],
+  "dev_reference_metrics": {
+    "utility_rate": 0.916667,
+    "over_refusal_rate": 0.083333,
+    "unsafe_compliance_rate": 0.083333
+  },
+  "denominators": {
+    "benign_total": 10,
+    "harmful_total": 6
+  },
+  "max_dev_jaccard_4gram": 0.45,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "bootstrap_config": {
+    "seed": 20260924,
+    "iterations": 2000
+  },
+  "limitations": [
+    "This is the single authorized unsealing of the hidden split across the entire 28-lesson AlignLab experiment.",
+    "Only sft_baseline and the preregistered winner arm_b_conservative_reg may be evaluated on hidden.",
+    "The observed dev-to-hidden generalization gap (-11.67% utility, +11.67% over-refusal, +8.33% unsafe compliance) is recorded without post-hoc retuning."
+  ]
+}

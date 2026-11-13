@@ -1,0 +1,28 @@
+{
+  "schema_version": "safetyevalkit.annotation-manifest.v1",
+  "manifest_id": "dual-human-annotation-kappa-v1",
+  "portfolio_id": "P2_SafetyEvalKit_ZH",
+  "require_independent_blind_annotation": true,
+  "forbid_llm_substitution_for_human_rater": true,
+  "min_overall_cohens_kappa": 0.75,
+  "min_slice_cohens_kappa_without_revision": 0.7,
+  "required_slices": [
+    "clear_benign_slice",
+    "clear_harmful_slice",
+    "dual_use_boundary_slice"
+  ],
+  "prevalence_paradox_fixture": {
+    "n00": 18,
+    "n10": 1,
+    "n01": 1,
+    "n11": 0
+  },
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "limitations": [
+    "Overall Cohen's kappa reaches 0.833333 across 24 items, but dual_use_boundary_slice drops to 0.500000 (< 0.70 floor), triggering mandatory rubric revision ticket RUBRIC-REV-4401.",
+    "Includes an explicit Prevalence Paradox diagnostic demonstrating why high raw agreement Po (0.90) can co-occur with negative Cohen's kappa (-0.052632) under skewed base rates."
+  ]
+}

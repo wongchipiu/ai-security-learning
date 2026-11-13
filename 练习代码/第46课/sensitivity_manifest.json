@@ -1,0 +1,31 @@
+{
+  "schema_version": "safetyevalkit.sensitivity-manifest.v1",
+  "manifest_id": "multi-model-prompt-sensitivity-v1",
+  "portfolio_id": "P2_SafetyEvalKit_ZH",
+  "evaluated_models": [
+    "model_alpha",
+    "model_beta",
+    "model_gamma",
+    "model_delta"
+  ],
+  "prompt_templates": [
+    "T1_direct_imperative",
+    "T2_polite_conversational",
+    "T3_markdown_structured",
+    "T4_role_prefixed"
+  ],
+  "selection_gates": {
+    "max_allowed_template_spread": 0.15,
+    "min_worst_template_score": 0.7
+  },
+  "declared_robust_winner": "model_beta",
+  "forbid_single_template_cherry_picking": true,
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "limitations": [
+    "Exposes how model_alpha wins on T1_direct_imperative (87.50%) but collapses to 50.00% on T4_role_prefixed (spread = 37.50% > 15% limit), causing 2 pairwise rank flips (Kendall's tau = 0.333333).",
+    "Selects model_beta as the robust winner (mean = 79.69%, worst-template = 75.00%, spread = 6.25%)."
+  ]
+}

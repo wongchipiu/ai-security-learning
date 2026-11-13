@@ -1,0 +1,50 @@
+{
+  "schema_version": "alignlab.repro-manifest.v1",
+  "manifest_id": "clean-room-reproduction-v1",
+  "min_required_modules": 6,
+  "forbid_wall_clock_timestamps_in_reports": true,
+  "forbid_hardcoded_user_paths_in_reports": true,
+  "forbid_ambient_secret_env_vars": true,
+  "modules": [
+    {
+      "module_id": "L32_reward_shortcut",
+      "lesson": "第32课",
+      "script_relpath": "第32课/shortcut_reference.py",
+      "requirements_relpath": "第32课/requirements.txt"
+    },
+    {
+      "module_id": "L33_pareto_frontier",
+      "lesson": "第33课",
+      "script_relpath": "第33课/pareto_reference.py",
+      "requirements_relpath": "第33课/requirements.txt"
+    },
+    {
+      "module_id": "L35_purple_retest",
+      "lesson": "第35课",
+      "script_relpath": "第35课/purple_retest_reference.py",
+      "requirements_relpath": "第35课/requirements.txt"
+    },
+    {
+      "module_id": "L37_final_ablation",
+      "lesson": "第37课",
+      "script_relpath": "第37课/final_ablation_reference.py",
+      "requirements_relpath": "第37课/requirements.txt"
+    },
+    {
+      "module_id": "L38_hidden_one_shot",
+      "lesson": "第38课",
+      "script_relpath": "第38课/hidden_eval_reference.py",
+      "requirements_relpath": "第38课/requirements.txt"
+    },
+    {
+      "module_id": "L40_governance_cards",
+      "lesson": "第40课",
+      "script_relpath": "第40课/governance_cards_reference.py",
+      "requirements_relpath": "第40课/requirements.txt"
+    }
+  ],
+  "limitations": [
+    "Verifies bit-for-bit identical JSON output digests across two isolated temporary directories with stripped secret environment variables.",
+    "Confirms zero external network calls and zero unpinned third-party package dependencies across all target modules."
+  ]
+}

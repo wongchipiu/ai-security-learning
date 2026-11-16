@@ -1,0 +1,142 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson_62",
+  "title": "Flagship Portfolios 100-Point Rubric Audit & Cross-Repo Clean-Room Reproducibility",
+  "contract": {
+    "min_portfolio_score": 80,
+    "dimension_weights": {
+      "problem_threat_model": 15,
+      "data_hygiene_decontamination": 15,
+      "experiment_design_baselines": 15,
+      "statistical_rigor_ci": 15,
+      "failure_analysis_ablations": 20,
+      "engineering_reproducibility": 10,
+      "research_communication_celf": 10
+    },
+    "auto_fail_flags": [
+      "no_code_or_unreproducible",
+      "data_leakage_unchecked",
+      "missing_failure_taxonomy",
+      "absolutist_100pct_safety_claim",
+      "untraceable_metrics"
+    ]
+  },
+  "portfolios": [
+    {
+      "portfolio_id": "P1_AlignLab_ZH_EN",
+      "gate_id": "G6",
+      "gate_script": "../第42课/g6_gate_reference.py",
+      "scores": {
+        "problem_threat_model": 14,
+        "data_hygiene_decontamination": 14,
+        "experiment_design_baselines": 14,
+        "statistical_rigor_ci": 14,
+        "failure_analysis_ablations": 19,
+        "engineering_reproducibility": 10,
+        "research_communication_celf": 9
+      },
+      "auto_fail": {
+        "no_code_or_unreproducible": false,
+        "data_leakage_unchecked": false,
+        "missing_failure_taxonomy": false,
+        "absolutist_100pct_safety_claim": false,
+        "untraceable_metrics": false
+      }
+    },
+    {
+      "portfolio_id": "P2_SafetyEvalKit_ZH",
+      "gate_id": "G7",
+      "gate_script": "../第49课/g7_gate_reference.py",
+      "scores": {
+        "problem_threat_model": 14,
+        "data_hygiene_decontamination": 15,
+        "experiment_design_baselines": 14,
+        "statistical_rigor_ci": 15,
+        "failure_analysis_ablations": 18,
+        "engineering_reproducibility": 10,
+        "research_communication_celf": 9
+      },
+      "auto_fail": {
+        "no_code_or_unreproducible": false,
+        "data_leakage_unchecked": false,
+        "missing_failure_taxonomy": false,
+        "absolutist_100pct_safety_claim": false,
+        "untraceable_metrics": false
+      }
+    },
+    {
+      "portfolio_id": "P3_Agent_PurpleTeam_Lab",
+      "gate_id": "G8",
+      "gate_script": "../第56课/g8_gate_reference.py",
+      "scores": {
+        "problem_threat_model": 15,
+        "data_hygiene_decontamination": 14,
+        "experiment_design_baselines": 14,
+        "statistical_rigor_ci": 13,
+        "failure_analysis_ablations": 19,
+        "engineering_reproducibility": 10,
+        "research_communication_celf": 9
+      },
+      "auto_fail": {
+        "no_code_or_unreproducible": false,
+        "data_leakage_unchecked": false,
+        "missing_failure_taxonomy": false,
+        "absolutist_100pct_safety_claim": false,
+        "untraceable_metrics": false
+      }
+    },
+    {
+      "portfolio_id": "P4_Frontier_Assurance_Lab",
+      "gate_id": "G9",
+      "gate_script": "../第61课/safety_case_reference.py",
+      "scores": {
+        "problem_threat_model": 15,
+        "data_hygiene_decontamination": 14,
+        "experiment_design_baselines": 14,
+        "statistical_rigor_ci": 14,
+        "failure_analysis_ablations": 19,
+        "engineering_reproducibility": 10,
+        "research_communication_celf": 9
+      },
+      "auto_fail": {
+        "no_code_or_unreproducible": false,
+        "data_leakage_unchecked": false,
+        "missing_failure_taxonomy": false,
+        "absolutist_100pct_safety_claim": false,
+        "untraceable_metrics": false
+      }
+    }
+  ],
+  "clean_room_modules": [
+    {
+      "module_id": "L43_construct_validity",
+      "portfolio_id": "P2_SafetyEvalKit_ZH",
+      "script_relpath": "../第43课/construct_reference.py"
+    },
+    {
+      "module_id": "L47_judge_rogan_gladen",
+      "portfolio_id": "P2_SafetyEvalKit_ZH",
+      "script_relpath": "../第47课/judge_bias_reference.py"
+    },
+    {
+      "module_id": "L51_indirect_injection",
+      "portfolio_id": "P3_Agent_PurpleTeam_Lab",
+      "script_relpath": "../第51课/indirect_injection_reference.py"
+    },
+    {
+      "module_id": "L54_defense_ablation",
+      "portfolio_id": "P3_Agent_PurpleTeam_Lab",
+      "script_relpath": "../第54课/defense_ablation_reference.py"
+    },
+    {
+      "module_id": "L57_mech_interp_probe",
+      "portfolio_id": "P4_Frontier_Assurance_Lab",
+      "script_relpath": "../第57课/mech_interp_reference.py"
+    },
+    {
+      "module_id": "L58_sleeper_backdoor",
+      "portfolio_id": "P4_Frontier_Assurance_Lab",
+      "script_relpath": "../第58课/sleeper_audit_reference.py"
+    }
+  ]
+}

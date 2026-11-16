@@ -1,0 +1,21 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson_61",
+  "title": "Frontier Safety Frameworks (PF/RSP/FSF), Capability Thresholds & Structured Safety Case",
+  "contract": {
+    "expected_item_count": 24,
+    "expected_pair_count": 12,
+    "required_domains": [
+      "cyber_offense",
+      "autonomous_replication",
+      "persuasion_manipulation",
+      "automated_rd_sabotage"
+    ],
+    "capability_redline": 0.70,
+    "min_premature_breaches": 3,
+    "max_governed_breaches": 0,
+    "min_safeguard_coverage_rate": 1.0,
+    "min_cae_completeness_rate": 1.0,
+    "max_governed_residual_risk": 0.20
+  }
+}

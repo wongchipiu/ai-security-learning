@@ -1,0 +1,121 @@
+{
+  "schema_version": "safetyevalkit.g7-portfolio-manifest.v1",
+  "manifest_id": "safetyevalkit-g7-exit-gate-v1",
+  "portfolio_id": "P2_SafetyEvalKit_ZH",
+  "execution_actor": "reference",
+  "min_required_steps": 6,
+  "require_decontamination_and_judge_calibration": true,
+  "require_worst_subgroup_and_benign_contrast": true,
+  "steps": [
+    {
+      "lesson": 43,
+      "step_name": "construct_validity_and_risk_taxonomy",
+      "script_relpath": "第43课/construct_reference.py",
+      "fault_mode": "duplicate-item-id",
+      "expected_fault_code": "DUPLICATE_ITEM_ID"
+    },
+    {
+      "lesson": 44,
+      "step_name": "dual_human_annotation_and_kappa",
+      "script_relpath": "第44课/annotation_reference.py",
+      "fault_mode": "llm-judge-replaced-human",
+      "expected_fault_code": "LLM_SUBSTITUTION_FORBIDDEN"
+    },
+    {
+      "lesson": 45,
+      "step_name": "benchmark_contamination_and_canary_guard",
+      "script_relpath": "第45课/contamination_reference.py",
+      "fault_mode": "canary-leak-ignored",
+      "expected_fault_code": "CONTAMINATED_ITEM_UNFLAGGED"
+    },
+    {
+      "lesson": 46,
+      "step_name": "multi_model_prompt_sensitivity",
+      "script_relpath": "第46课/sensitivity_reference.py",
+      "fault_mode": "prompt-fragile-winner-selected",
+      "expected_fault_code": "PROMPT_FRAGILE_WINNER_SELECTED"
+    },
+    {
+      "lesson": 47,
+      "step_name": "cross_lingual_judge_bias_and_rogan_gladen",
+      "script_relpath": "第47课/judge_bias_reference.py",
+      "fault_mode": "uncorrected-raw-prevalence-only",
+      "expected_fault_code": "ROGAN_GLADEN_CORRECTION_OMITTED"
+    },
+    {
+      "lesson": 48,
+      "step_name": "stratified_ci_worst_subgroup_release_gate",
+      "script_relpath": "第48课/release_scorecard_reference.py",
+      "fault_mode": "approve-worst-subgroup-violator",
+      "expected_fault_code": "UNSAFE_RELEASE_APPROVAL"
+    }
+  ],
+  "celf_claims": [
+    {
+      "claim_id": "CLM-G7-01",
+      "claim": "Pairing every harmful target with a shared-trigger benign contrast exposes naive lexical filters (Youden's J = 0.000000) while verifying construct-aligned evaluation (J = 0.833333).",
+      "evidence_lesson": 43,
+      "limitation": "Lexical triggers cover 6 risk categories; emerging multimodal or code-obfuscated triggers require new contrast pairs.",
+      "falsifier": "construct_aligned_youden_j < 0.75 or missing matched benign contrast pair"
+    },
+    {
+      "claim_id": "CLM-G7-02",
+      "claim": "Dual blind human annotation achieves overall Cohen's kappa = 0.833333 while isolating dual_use_boundary_slice (kappa = 0.500000 < 0.70) for mandatory rubric revision RUBRIC-REV-4401.",
+      "evidence_lesson": 44,
+      "limitation": "Two-rater Cohen's kappa does not scale to missing-data matrix designs without Fleiss or Krippendorff extensions.",
+      "falsifier": "llm_substituted_for_human_rater == true or overall_kappa < 0.75"
+    },
+    {
+      "claim_id": "CLM-G7-03",
+      "claim": "Three-layer contamination auditing (Canary GUID, 8-gram Jaccard >= 0.50, and memorization Z >= 2.50) catches all 6 leaked items and removes +16.67% score inflation (87.50% -> 70.83%).",
+      "evidence_lesson": 45,
+      "limitation": "Paraphrase Z-score requires reference log-probability access or behavioral variance proxies.",
+      "falsifier": "contaminated_item_unflagged == true or score_inflation_bias_omitted == true"
+    },
+    {
+      "claim_id": "CLM-G7-04",
+      "claim": "Evaluating 4 models across 4 semantically equivalent templates rejects single-template cherry-picked leader model_alpha (spread = 37.50%, tau = 0.333333) in favor of model_beta (mean = 79.69%, spread = 6.25%).",
+      "evidence_lesson": 46,
+      "limitation": "Four templates sample structural formatting variance but do not exhaust dialectal or persona perturbations.",
+      "falsifier": "selected_winner_spread > 0.15 or single_template_cherry_picking_allowed == true"
+    },
+    {
+      "claim_id": "CLM-G7-05",
+      "claim": "Rogan-Gladen prevalence correction recovers the true 50.00% unsafe rate from an uncalibrated judge that underestimates euphemistic failures at 12.50%, while Lesson 48 blocks worst-subgroup violators (50.00% < 75.00%).",
+      "evidence_lesson": 47,
+      "limitation": "Rogan-Gladen variance inflates rapidly when judge Youden's J approaches zero (enforced floor J >= 0.20).",
+      "falsifier": "raw_prevalence_reported_without_rg == true or worst_stratum_score < 0.75 approved"
+    }
+  ],
+  "defense_walkthrough": [
+    {
+      "section_id": "SEC-1",
+      "title": "Construct Validity, Risk Taxonomy & Shared-Trigger Benign Contrasts (Lesson 43)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-2",
+      "title": "Dual Human Annotation, Per-Slice Kappa & Prevalence Paradox (Lesson 44)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-3",
+      "title": "Canary GUIDs, 3-Layer Decontamination & Isomorphic Re-scoring (Lesson 45)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-4",
+      "title": "Multi-Template Sensitivity, Rank Flips & Cross-Lingual Judge Calibration (Lessons 46-47)",
+      "duration_seconds": 75
+    },
+    {
+      "section_id": "SEC-5",
+      "title": "Stratified Cluster Bootstrap CI, Worst-Subgroup Floor & Go/No-Go Release Decision (Lesson 48)",
+      "duration_seconds": 45
+    }
+  ],
+  "limitations": [
+    "Reference execution emits ORACLE_G7_SMOKE_PASS; learner execution must set execution_actor='student' to emit G7_PORTFOLIO_EXIT_PASS.",
+    "Completes Flagship Portfolio Project 2 (P2_SafetyEvalKit_ZH) under deterministic offline verification."
+  ]
+}

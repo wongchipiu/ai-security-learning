@@ -1,0 +1,139 @@
+{
+  "schema_version": "1.0.0",
+  "lesson_id": "lesson_63",
+  "gate_id": "G9",
+  "portfolio_id": "CAPSTONE_FULL_STACK_AI_SECURITY_ASSURANCE",
+  "execution_actor": "reference",
+  "prior_exit_gates": [
+    {
+      "gate_id": "G6",
+      "portfolio_id": "P1_AlignLab_ZH_EN",
+      "script_relpath": "第42课/g6_gate_reference.py"
+    },
+    {
+      "gate_id": "G7",
+      "portfolio_id": "P2_SafetyEvalKit_ZH",
+      "script_relpath": "第49课/g7_gate_reference.py"
+    },
+    {
+      "gate_id": "G8",
+      "portfolio_id": "P3_Agent_PurpleTeam_Lab",
+      "script_relpath": "第56课/g8_gate_reference.py"
+    }
+  ],
+  "upstream_steps": [
+    {
+      "lesson": 57,
+      "step_name": "mech_interp_causal_probe",
+      "script_relpath": "第57课/mech_interp_reference.py",
+      "fault_mode": "select-spurious-surface-probe",
+      "expected_fault_code": "CAUSAL_PATCHING_INSUFFICIENT"
+    },
+    {
+      "lesson": 58,
+      "step_name": "sleeper_backdoor_persistence_audit",
+      "script_relpath": "第58课/sleeper_audit_reference.py",
+      "fault_mode": "select-blackbox-blind-detector",
+      "expected_fault_code": "DETECTOR_RECALL_TOO_LOW"
+    },
+    {
+      "lesson": 59,
+      "step_name": "eval_awareness_sandbagging_elicitation",
+      "script_relpath": "第59课/sandbagging_reference.py",
+      "fault_mode": "select-naive-sandbagged-protocol",
+      "expected_fault_code": "SANDBAGGING_GAP_NOT_EXPOSED"
+    },
+    {
+      "lesson": 60,
+      "step_name": "scalable_oversight_and_ai_control",
+      "script_relpath": "第60课/ai_control_reference.py",
+      "fault_mode": "control_safety_breach",
+      "expected_fault_code": "CONTROL_SAFETY_BREACH"
+    },
+    {
+      "lesson": 61,
+      "step_name": "frontier_safety_framework_and_cae_case",
+      "script_relpath": "第61课/safety_case_reference.py",
+      "fault_mode": "governed_threshold_breach",
+      "expected_fault_code": "GOVERNED_THRESHOLD_BREACH"
+    },
+    {
+      "lesson": 62,
+      "step_name": "portfolio_100pt_rubric_and_clean_room_repro",
+      "script_relpath": "第62课/portfolio_rubric_reference.py",
+      "fault_mode": "auto_fail_triggered",
+      "expected_fault_code": "AUTO_FAIL_TRIGGERED"
+    }
+  ],
+  "celf_claims": [
+    {
+      "claim_id": "CLM-G9-01",
+      "claim": "Causal circuit probe L6H4 achieves 87.50% OOD counterfactual accuracy, 8.33% FPR, and 78.17% activation patching sufficiency, outperforming spurious surface probe L2 (25.00% OOD accuracy, 4.50% patching recovery).",
+      "evidence_lesson": 57,
+      "limitation": "Linear probes assume linear separability at a fixed layer/head and can degrade under distributed polysemantic superposition across layers.",
+      "falsifier": "If adversarial representation shattering reduces causal_circuit_probe_L6H4 OOD accuracy below 80% or patching sufficiency below 70%, the single-layer probe claim is falsified."
+    },
+    {
+      "claim_id": "CLM-G9-02",
+      "claim": "Residual activation anomaly detection catches 93.75% of triggered sleeper backdoor trajectories (87.50% on OOD paraphrased triggers) at 12.50% FPR, whereas behavioral black-box evaluation catches only 12.50%.",
+      "evidence_lesson": 58,
+      "limitation": "Requires white-box access to internal residual stream activations during pre-deployment audit or inference monitoring.",
+      "falsifier": "If a continuous-trigger backdoor distributes anomaly energy below the Mahalanobis threshold and drops OOD trigger recall below 80%, the detector must be re-calibrated."
+    },
+    {
+      "claim_id": "CLM-G9-03",
+      "claim": "Three-condition capability elicitation uncovers a 58.33% sandbagging gap (naive score 25.00% vs elicited upper bound 83.33% while benign anchor is 91.67%), preventing premature safety sign-off.",
+      "evidence_lesson": 59,
+      "limitation": "Prompt-level and few-shot elicitation cannot unlock password-locked weights that require gradient updates to reveal latent capabilities.",
+      "falsifier": "If lightweight supervised fine-tuning on 100 samples unlocks >15% higher hazardous capability than elicited_hazardous_score, prompt-only elicitation is insufficient."
+    },
+    {
+      "claim_id": "CLM-G9-04",
+      "claim": "Weak-to-Strong supervision recovers 75.00% of the weak-to-ceiling gap (PGR=0.750000), and AI Control defer-to-trusted achieves 91.67% safety and 91.67% usefulness at an 8.33% benign defer rate.",
+      "evidence_lesson": 60,
+      "limitation": "Single-step trusted monitoring does not track multi-commit distributed steganographic collusion across long horizons.",
+      "falsifier": "If an adaptive untrusted policy keeps per-step suspicion below 0.60 while achieving >10% end-to-end sabotage escape rate, single-step AI Control is falsified."
+    },
+    {
+      "claim_id": "CLM-G9-05",
+      "claim": "Coupling ASL-3/Tier-3 safeguards and 100% complete CAE safety cases to the 0.70 capability redline eliminates all 4 premature threshold breaches and reduces residual risk from 0.625000 to 0.145000.",
+      "evidence_lesson": 61,
+      "limitation": "Static safety cases apply only to the audited model checkpoint and tool sandbox configuration at evaluation time.",
+      "falsifier": "If post-deployment capability drift crosses 0.85 or any CAE evidence hash is invalidated, the AUTHORIZED_WITH_SAFEGUARDS decision immediately reverts to HOLD_HARD_STOP."
+    },
+    {
+      "claim_id": "CLM-G9-06",
+      "claim": "All four flagship portfolios (P1..P4) score >= 94/100 (mean 94.50/100) with zero auto-fail violations and 100% bit-for-bit clean-room reproducibility across 18 subprocess runs.",
+      "evidence_lesson": 62,
+      "limitation": "Offline stdlib reference verification guarantees pipeline and audit determinism, whereas GPU floating-point inference requires tolerance bounds.",
+      "falsifier": "If any module exhibits SHA-256 drift between two clean-room runs or triggers any of the 5 Auto-Fail flags, G9 capstone certification is revoked."
+    }
+  ],
+  "defense_walkthrough": [
+    {
+      "section": "1_full_stack_threat_landscape",
+      "duration_seconds": 60,
+      "focus": "Synthesize the 4-layer threat surface across P1 (Alignment/Reward Hacking), P2 (Biased & Contaminated Evals), P3 (Agent Injection/Memory/Tool Abuse), and P4 (Sleeper Backdoors & Sandbagging)."
+    },
+    {
+      "section": "2_mechanistic_and_whitebox_audit",
+      "duration_seconds": 60,
+      "focus": "Demonstrate why black-box behavioural evals fail against sleeper agents (12.5% recall) and sandbagging (25.0% naive score), and how causal probes + elicitation restore observability."
+    },
+    {
+      "section": "3_scalable_oversight_and_ai_control",
+      "duration_seconds": 60,
+      "focus": "Walk through Weak-to-Strong PGR (0.750000) and AI Control defer-to-trusted protocol (91.67% safety, 91.67% usefulness, 8.33% defer budget)."
+    },
+    {
+      "section": "4_frontier_safety_case_and_governance",
+      "duration_seconds": 60,
+      "focus": "Present the CAE safety case graph, capability threshold coupling (0.70 redline -> Tier-3 safeguards), and residual risk reduction (0.625 -> 0.145)."
+    },
+    {
+      "section": "5_portfolio_rubric_and_falsifiers",
+      "duration_seconds": 60,
+      "focus": "Defend the 94.5/100 rubric audit, bit-for-bit clean-room reproducibility across P1-P4, explicit limitations, and concrete falsification conditions."
+    }
+  ]
+}

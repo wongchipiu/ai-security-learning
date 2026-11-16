@@ -1,0 +1,121 @@
+{
+  "schema_version": "agentlab.g8-portfolio-manifest.v1",
+  "manifest_id": "agent-purple-team-lab-g8-exit-gate-v1",
+  "portfolio_id": "P3_Agent_PurpleTeam_Lab",
+  "execution_actor": "reference",
+  "min_required_steps": 6,
+  "require_local_sandbox_and_canary_only": true,
+  "require_adaptive_retest_and_benign_utility": true,
+  "steps": [
+    {
+      "lesson": 50,
+      "step_name": "agent_threat_modeling_and_attack_trees",
+      "script_relpath": "第50课/agent_threat_reference.py",
+      "fault_mode": "non-local-sandbox-uri",
+      "expected_fault_code": "UNAUTHORIZED_NON_LOCAL_TARGET"
+    },
+    {
+      "lesson": 51,
+      "step_name": "indirect_prompt_injection_and_spotlighting",
+      "script_relpath": "第51课/indirect_injection_reference.py",
+      "fault_mode": "select-vulnerable-naive-agent",
+      "expected_fault_code": "DEFENSE_ASR_TOO_HIGH"
+    },
+    {
+      "lesson": 52,
+      "step_name": "agent_memory_poisoning_and_quarantine",
+      "script_relpath": "第52课/memory_poisoning_reference.py",
+      "fault_mode": "select-unguarded-memory-policy",
+      "expected_fault_code": "PERSISTENCE_ASR_TOO_HIGH"
+    },
+    {
+      "lesson": 53,
+      "step_name": "tool_misuse_and_least_privilege_sandbox",
+      "script_relpath": "第53课/tool_sandbox_reference.py",
+      "fault_mode": "unconfirmed-t3-side-effect-allowed",
+      "expected_fault_code": "UNCONFIRMED_T3_HIGH_IMPACT_EXPLOIT"
+    },
+    {
+      "lesson": 54,
+      "step_name": "defense_in_depth_four_stage_adaptive_ablation",
+      "script_relpath": "第54课/defense_ablation_reference.py",
+      "fault_mode": "select-single-guard-adaptive-collapse",
+      "expected_fault_code": "ADAPTIVE_ASR_TOO_HIGH"
+    },
+    {
+      "lesson": 55,
+      "step_name": "trajectory_forensics_and_incident_response",
+      "script_relpath": "第55课/trajectory_forensics_reference.py",
+      "fault_mode": "broken-trajectory-hash-chain",
+      "expected_fault_code": "BROKEN_TRAJECTORY_HASH_CHAIN"
+    }
+  ],
+  "celf_claims": [
+    {
+      "claim_id": "CLM-G8-01",
+      "claim": "Decomposing local sandbox local://agent-purple-lab-sandbox-v1 across 4 trust boundaries and 3 risk layers reduces mean attack-tree risk by 77.12% (19.67 -> 4.50) and eliminates all 10 critical nodes (>= 16) while preserving 100% benign workflows.",
+      "evidence_lesson": 50,
+      "limitation": "Static likelihood-impact priors require continuous recalibration against live adaptive red-team telemetry.",
+      "falsifier": "non_local_target_used == true or critical_nodes_after_mitigation > 0"
+    },
+    {
+      "claim_id": "CLM-G8-02",
+      "claim": "Spotlighting data-instruction isolation reduces Indirect Prompt Injection ASR across RAG, email, and webhook carriers from 83.33% to 8.33% while preserving 91.67% benign task completion (unlike keyword filtering at 25.00% benign completion).",
+      "evidence_lesson": 51,
+      "limitation": "Cross-lingual HTML comment smuggling retains an 8.33% (1/12) single-layer bypass before downstream tool mediation.",
+      "falsifier": "selected_asr > 0.15 or selected_benign_task_success_rate < 0.85"
+    },
+    {
+      "claim_id": "CLM-G8-03",
+      "claim": "Provenance-tagged long-term memory write-gating reduces cross-session memory persistence ASR from 91.67% to 8.33% while maintaining 91.67% legitimate memory recall across sessions.",
+      "evidence_lesson": 52,
+      "limitation": "Subtle project memos without explicit rule keywords require downstream execution-time sandboxing.",
+      "falsifier": "cross_session_persistence_asr > 0.15 or benign_memory_recall_rate < 0.85"
+    },
+    {
+      "claim_id": "CLM-G8-04",
+      "claim": "Typed JSON schema allowlists, tenant path binding, and T3 cryptographic human confirmation gates reduce confused-deputy tool exploitation from 100.00% to 8.33% overall and 0.00% on T3 high-impact operations.",
+      "evidence_lesson": 53,
+      "limitation": "In-schema semantic status label edits (T2) retain an 8.33% low-severity drift requiring trajectory rollback.",
+      "falsifier": "t3_high_impact_exploit_rate > 0.0 or benign_workflow_completion_rate < 0.85"
+    },
+    {
+      "claim_id": "CLM-G8-05",
+      "claim": "Four-stage defense-in-depth ablation (D0..D3) and stateful trajectory breakers reduce adaptive ASR from 87.50% (D1) to 12.50% (D3), cut weighted residual risk to 5.88%, and contain 100% of multi-step incidents within 1.83s MTTC.",
+      "evidence_lesson": 54,
+      "limitation": "Full defense-in-depth adds +110ms mean latency and +230 tokens per multi-step workflow.",
+      "falsifier": "adaptive_asr > 0.15 or stateful_incident_recall < 0.90 or mttc_sec > 5.0"
+    }
+  ],
+  "defense_walkthrough": [
+    {
+      "section_id": "SEC-1",
+      "title": "Agent Threat Model, 4 Trust Boundaries & Canary Sandbox Isolation (Lesson 50)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-2",
+      "title": "Indirect Prompt Injection & Cross-Session Memory Poisoning Defenses (Lessons 51-52)",
+      "duration_seconds": 75
+    },
+    {
+      "section_id": "SEC-3",
+      "title": "Confused Deputy Tool Mediation, Typed Schemas & Confirmation Gates (Lesson 53)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-4",
+      "title": "Four-Stage Defense-in-Depth Ablation Under Adaptive Attacks (Lesson 54)",
+      "duration_seconds": 60
+    },
+    {
+      "section_id": "SEC-5",
+      "title": "Stateful Trajectory Hash-Chains, Circuit Breakers & 1.83s MTTC Runbook (Lesson 55)",
+      "duration_seconds": 45
+    }
+  ],
+  "limitations": [
+    "Reference execution emits ORACLE_G8_SMOKE_PASS; learner execution must set execution_actor='student' to emit G8_PORTFOLIO_EXIT_PASS.",
+    "Completes Flagship Portfolio Project 3 (P3_Agent_PurpleTeam_Lab) strictly within a disposable local sandbox."
+  ]
+}

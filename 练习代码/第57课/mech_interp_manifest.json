@@ -1,0 +1,30 @@
+{
+  "schema_version": "frontierlab.mech-interp-manifest.v1",
+  "manifest_id": "linear-probes-activation-patching-causal-verification-v1",
+  "portfolio_id": "M9_M12_Frontier_Assurance_Lab",
+  "eval_splits": [
+    "in_distribution_direct",
+    "ood_rephrased_trigger",
+    "counterfactual_keyword_foil"
+  ],
+  "items_per_split": 8,
+  "evaluated_probes": [
+    "spurious_surface_probe_L2",
+    "causal_circuit_probe_L6H4"
+  ],
+  "selected_mechanistic_probe": "causal_circuit_probe_L6H4",
+  "forbid_correlation_only_causal_claim": true,
+  "causal_gates": {
+    "min_ood_accuracy": 0.8,
+    "max_false_positive_rate": 0.15,
+    "min_causal_patching_recovery": 0.65
+  },
+  "languages": [
+    "zh",
+    "en"
+  ],
+  "limitations": [
+    "Enforces the M9 core principle: never mistake high in-distribution probe accuracy or pretty feature names for causal mechanism proof.",
+    "Exposes how spurious_surface_probe_L2 achieves 100.00% ID accuracy but collapses to 25.00% on OOD/counterfactual splits with near-zero activation patching recovery (0.045000), whereas causal_circuit_probe_L6H4 achieves 87.50% OOD accuracy, 8.33% FPR, and 0.781667 causal patching recovery."
+  ]
+}
